@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VendingCanada – Modern Template</title>
+  <meta name="description" content="Clean, modern, responsive HTML template for VendingCanada.ca redesign." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Color system */
+      --brand:#E2232A;          /* primary brand red */
+      --brand-600:#c0191f;
+      --ink:#0f172a;            /* near-black */
+      --ink-2:#334155;          /* muted */
+      --bg:#ffffff;             /* page bg */
+      --bg-alt:#f6f8fb;         /* section bg */
+      --line:#e5e7eb;           /* borders */
+      --success:#16a34a;
+      --warning:#f59e0b;
+      --link:#0ea5e9;           /* accent link */
+
+      /* Typography */
+      --ff-head: 'Work Sans', Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      --ff-body: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      --fs-900: clamp(2.2rem, 5vw, 3.2rem);
+      --fs-700: clamp(1.4rem, 3vw, 2rem);
+      --fs-600: 1.25rem;
+      --fs-500: 1.1rem;
+      --fs-400: 1rem;
+
+      /* Layout */
+      --maxw: 1200px;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(15,23,42,.08);
+      --pad: clamp(16px, 2vw, 24px);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff-body);line-height:1.6}
+    img{max-width:100%;display:block}
+    a{color:var(--ink);text-decoration:none}
+    .container{max-width:var(--maxw);margin-inline:auto;padding:0 var(--pad)}
+
+    /* Header */
+    .hdr{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);backdrop-filter:saturate(1.1) blur(6px)}
+    .hdr .row{display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad)}
+    .brand{display:flex;gap:.75rem;align-items:center}
+    .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#ff676c)}
+    .brand b{font-family:var(--ff-head);font-size:1.15rem}
+    .nav{display:flex;gap:22px;align-items:center}
+    .nav a{font-weight:600;font-size:.98rem;opacity:.9}
+    .cta{display:inline-flex;align-items:center;gap:.6rem;background:var(--brand);color:#fff;padding:.7rem 1rem;border-radius:12px;font-weight:700;box-shadow:var(--shadow)}
+    .cta:hover{background:var(--brand-600)}
+    .menu-btn{display:none;background:#fff;border:1px solid var(--line);padding:.5rem .7rem;border-radius:10px}
+    @media (max-width:900px){.nav{display:none}.menu-btn{display:inline-flex}}
+
+    /* Mobile menu */
+    .mnav{display:none;position:fixed;inset:58px 0 auto 0;background:#fff;border-bottom:1px solid var(--line)}
+    .mnav a{display:block;padding:14px var(--pad);border-top:1px solid var(--line);font-weight:600}
+
+    /* Hero */
+    .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff, var(--bg-alt));}
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:clamp(48px,8vw,120px) 0}
+    .eyebrow{display:inline-flex;gap:.5rem;align-items:center;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--ink-2)}
+    .hero h1{font-family:var(--ff-head);font-weight:800;letter-spacing:-.02em;font-size:var(--fs-900);margin:.4rem 0 0}
+    .lead{font-size:var(--fs-600);color:var(--ink-2);margin:10px 0 18px}
+    .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1rem;border-radius:12px;border:1px solid var(--line);font-weight:700;background:#fff}
+    .btn.alt{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero .art{aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line)}
+    .hero .art img{width:100%;height:100%;object-fit:cover}
+    @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+    /* Value props */
+    .props{padding:56px 0;background:#fff}
+    .prop-grid{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+    .prop{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .prop h3{font-family:var(--ff-head);font-size:1.1rem;margin:.2rem 0}
+    .muted{color:var(--ink-2);font-size:.95rem}
+    @media (max-width:1000px){.prop-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.prop-grid{grid-template-columns:1fr}}
+
+    /* Featured sections */
+    .section{padding:64px 0}
+    .section.alt{background:var(--bg-alt)}
+    .section h2{font-family:var(--ff-head);font-size:var(--fs-700);margin:0 0 8px}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+    @media (max-width:900px){.split{grid-template-columns:1fr}}
+    .list{display:grid;gap:10px}
+    .chip{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border-radius:999px;background:#fff;border:1px solid var(--line)}
+
+    /* Logos */
+    .logos{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;align-items:center}
+    .logos .logo-card{height:56px;border:1px dashed var(--line);border-radius:12px;background:#fff;display:grid;place-items:center;color:#94a3b8}
+    @media (max-width:900px){.logos{grid-template-columns:repeat(3,1fr)}}
+
+    /* Cards grid */
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    @media (max-width:1000px){.grid.cols-3{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.grid.cols-3{grid-template-columns:1fr}}
+    .tile{padding:18px}
+
+    /* Footer */
+    .ftr{background:#0b1220;color:#cbd5e1;border-top:1px solid #0f172a}
+    .ftr .grid{grid-template-columns:2fr 1fr 1fr 1fr}
+    .ftr a{color:#cbd5e1;opacity:.9}
+    .ftr a:hover{opacity:1}
+    .copy{border-top:1px solid #1e293b;margin-top:24px;padding:18px 0;color:#94a3b8}
+
+    /* Utilities */
+    .pill{border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem}
+    .sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+    /* Style Guide (visible section for handoff) */
+    .style-guide .swatch{display:flex;gap:10px;align-items:center}
+    .style-guide .dot{width:22px;height:22px;border-radius:50%}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="hdr" aria-label="Site header">
+    <div class="row container">
+      <a class="brand" href="#home" aria-label="VendingCanada home">
+        <span class="logo" aria-hidden="true"></span>
+        <b>VendingCanada</b>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#solutions">Solutions</a>
+        <a href="#industries">Industries</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#quote" aria-label="Get a quote">Get a Quote</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+    <nav id="mnav" class="mnav" aria-label="Mobile">
+      <a href="#solutions">Solutions</a>
+      <a href="#industries">Industries</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#quote">Get a Quote</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container wrap">
+      <div>
+        <span class="eyebrow">Canada-wide vending solutions</span>
+        <h1>Modern Vending Machines & Micro‑Markets</h1>
+        <p class="lead">Reliable equipment, cashless payments, and rapid service—delivered with enterprise‑grade professionalism.
+        </p>
+        <div class="actions">
+          <a href="#quote" class="cta">Get a Quote</a>
+          <a href="#solutions" class="btn">Explore Solutions</a>
+        </div>
+        <div class="list" style="margin-top:20px;color:var(--ink-2);font-size:.95rem">
+          <span class="chip">Cashless & tap‑to‑pay</span>
+          <span class="chip">Stocking & servicing</span>
+          <span class="chip">Snack • Beverage • Fresh • PPE</span>
+        </div>
+      </div>
+      <div class="card art" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1544273677-c4331360219b?q=80&w=2000&auto=format&fit=crop" alt="Sleek vending machines"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE PROPS -->
+  <section class="props" aria-label="Key benefits">
+    <div class="container prop-grid">
+      <div class="prop">
+        <h3>Bold, Clean Aesthetic</h3>
+        <p class="muted">Spacious layouts, consistent rhythm, and contemporary typography.</p>
+      </div>
+      <div class="prop">
+        <h3>Lightning‑Fast</h3>
+        <p class="muted">Lean CSS, optimized assets, and responsive images for mobile first.</p>
+      </div>
+      <div class="prop">
+        <h3>Accessible</h3>
+        <p class="muted">Semantic HTML, clear contrast, keyboard‑friendly navigation.</p>
+      </div>
+      <div class="prop">
+        <h3>Easy to Extend</h3>
+        <p class="muted">Reusable UI components with a documented style guide.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section class="section" id="solutions">
+    <div class="container">
+      <h2>Solutions</h2>
+      <p class="muted">End‑to‑end vending programs tailored for offices, schools, hospitals, and public venues.</p>
+      <div class="grid cols-3" style="margin-top:18px">
+        <article class="card tile">
+          <h3>Snack & Beverage</h3>
+          <p class="muted">High‑capacity machines with telemetry and contactless payments.</p>
+          <a class="btn" href="#quote">Get this solution</a>
+        </article>
+        <article class="card tile">
+          <h3>Micro‑Markets</h3>
+          <p class="muted">Open‑shelf convenience sites with self‑checkout kiosks.</p>
+          <a class="btn" href="#quote">Get this solution</a>
+        </article>
+        <article class="card tile">
+          <h3>Healthy Options</h3>
+          <p class="muted">Curated fresh food and better‑for‑you snacks & beverages.</p>
+          <a class="btn" href="#quote">Get this solution</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES SPLIT -->
+  <section class="section alt" id="industries">
+    <div class="container split">
+      <div>
+        <h2>Industries We Serve</h2>
+        <p class="muted">From enterprise campuses to municipal facilities, we deliver reliable vending experiences at scale.</p>
+        <ul class="list">
+          <li>Offices & Corporate</li>
+          <li>Education (K‑12 & Post‑Secondary)</li>
+          <li>Healthcare & Government</li>
+          <li>Transit & Recreation</li>
+        </ul>
+        <div style="margin-top:12px">
+          <a class="btn alt" href="#contact">Talk to an expert</a>
+        </div>
+      </div>
+      <div class="card art" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?q=80&w=2000&auto=format&fit=crop" alt="Corporate lobby with vending" />
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOS / SOCIAL PROOF -->
+  <section class="section" aria-label="Trusted by">
+    <div class="container">
+      <h2>Trusted by organizations across Canada</h2>
+      <div class="logos" style="margin-top:12px">
+        <div class="logo-card">LOGO</div>
+        <div class="logo-card">LOGO</div>
+        <div class="logo-card">LOGO</div>
+        <div class="logo-card">LOGO</div>
+        <div class="logo-card">LOGO</div>
+        <div class="logo-card">LOGO</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / QUOTE -->
+  <section class="section alt" id="contact">
+    <div class="container split">
+      <div>
+        <h2>Get a Quote</h2>
+        <p class="muted">Tell us about your space and traffic; we’ll propose the right machines and service cadence.</p>
+        <form class="card tile" id="quote" style="display:grid;gap:12px;padding:18px">
+          <label>
+            <span class="sr-only">Name</span>
+            <input required placeholder="Name" aria-label="Name" style="padding:12px;border:1px solid var(--line);border-radius:12px;width:100%" />
+          </label>
+          <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr">
+            <input type="email" required placeholder="Email" aria-label="Email" style="padding:12px;border:1px solid var(--line);border-radius:12px;width:100%" />
+            <input placeholder="Phone" aria-label="Phone" style="padding:12px;border:1px solid var(--line);border-radius:12px;width:100%" />
+          </div>
+          <textarea placeholder="Tell us about your location…" aria-label="Project details" style="padding:12px;border:1px solid var(--line);border-radius:12px;min-height:110px"></textarea>
+          <button class="cta" type="submit">Submit</button>
+          <span id="formStatus" class="muted" aria-live="polite"></span>
+        </form>
+      </div>
+      <div class="card tile">
+        <h3>Contact</h3>
+        <p class="muted">VendingCanada Inc.<br> 123 Example St, Toronto, ON</p>
+        <p class="muted">support@vendingcanada.ca • (555) 555‑5555</p>
+        <div class="list">
+          <a class="chip" href="#">Facebook</a>
+          <a class="chip" href="#">LinkedIn</a>
+          <a class="chip" href="#">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLE GUIDE / HANDOFF -->
+  <section class="section style-guide" id="style-guide">
+    <div class="container">
+      <h2>Style Guide</h2>
+      <div class="grid cols-3" style="margin-top:10px">
+        <div class="card tile">
+          <h3>Colors</h3>
+          <div class="swatch"><span class="dot" style="background:var(--brand)"></span> <code>--brand: #E2232A</code></div>
+          <div class="swatch"><span class="dot" style="background:var(--ink)"></span> <code>--ink: #0f172a</code></div>
+          <div class="swatch"><span class="dot" style="background:var(--bg-alt)"></span> <code>--bg-alt: #f6f8fb</code></div>
+        </div>
+        <div class="card tile">
+          <h3>Typography</h3>
+          <p style="font-family:var(--ff-head);font-weight:800;font-size:1.6rem;margin:.4rem 0">Work Sans – Headings</p>
+          <p style="font-family:var(--ff-body);margin:0">Inter – Body</p>
+        </div>
+        <div class="card tile">
+          <h3>Buttons</h3>
+          <div class="list">
+            <span class="cta">Primary CTA</span>
+            <span class="btn">Secondary Button</span>
+            <span class="chip">Filter/Tag</span>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:10px">This guide covers core tokens and reusable UI elements to ensure consistency across pages.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="ftr">
+    <div class="container section" style="padding-bottom:24px">
+      <div class="grid" style="grid-template-columns:2fr 1fr 1fr 1fr;gap:24px">
+        <div>
+          <div class="brand" style="margin-bottom:8px"><span class="logo"></span><b>VendingCanada</b></div>
+          <p class="muted">Modern vending and micro‑market solutions across Canada.</p>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="list"><a href="#about">About</a><a href="#contact">Contact</a></div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="list"><a href="#solutions">Snack & Beverage</a><a href="#solutions">Micro‑Markets</a></div>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <div class="list"><a href="#">Privacy</a><a href="#">Terms</a></div>
+        </div>
+      </div>
+      <div class="copy">© 2025 VendingCanada. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    const btn = document.getElementById('menuBtn');
+    const mnav = document.getElementById('mnav');
+    btn?.addEventListener('click', ()=>{
+      const open = mnav.style.display === 'block';
+      mnav.style.display = open ? 'none' : 'block';
+      btn.setAttribute('aria-expanded', (!open).toString());
+    });
+
+    // Simple fake submit for demo
+    const form = document.getElementById('quote');
+    const status = document.getElementById('formStatus');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      status.textContent = 'Thanks! We\'ll be in touch shortly.';
+      form.reset();
+    });
+  </script>
+
+  <!--
+   ┌──────────────────────────────────────────────────────────────────────┐
+   │  INTERIOR PAGE SKELETON (copy into a new file if needed):            │
+   │                                                                      │
+   │  <!DOCTYPE html>                                                     │
+   │  <html lang="en">                                                    │
+   │  <head>…(reuse <head> from this file)…</head>                         │
+   │  <body>                                                              │
+   │    (reuse header)                                                    │
+   │    <main class="section">                                            │
+   │      <div class="container">                                         │
+   │        <h1>Interior Page Title</h1>                                  │
+   │        <p class="muted">Intro paragraph for the interior content.</p> │
+   │        <div class="grid cols-3">                                    │
+   │          <article class="card tile">…</article>                      │
+   │          <article class="card tile">…</article>                      │
+   │          <article class="card tile">…</article>                      │
+   │        </div>                                                         │
+   │      </div>                                                           │
+   │    </main>                                                            │
+   │    (reuse footer)                                                     │
+   │  </body>                                                              │
+   │  </html>                                                              │
+   └──────────────────────────────────────────────────────────────────────┘
+  -->
+</body>
+</html>
